@@ -2299,10 +2299,17 @@ bool key_flag = false;
 #if (LINUX_VERSION_CODE >= HIGH_KERNEL_VERSION2)
 																	 int link_id,
 #endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+									 u8 key_index, enum nl80211_key_type type, const u8 *mac_addr,
+#else
 									 u8 key_index, bool pairwise, const u8 *mac_addr,
+#endif
 									 struct key_params *params)
 
 {
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+	bool pairwise = type == NL80211_KEYTYPE_PAIRWISE;
+#endif
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	struct net_device *netdev = wdev->netdev;
 #endif
@@ -2422,7 +2429,11 @@ static int rwnx_cfg80211_get_key(struct wiphy *wiphy,
 #if (LINUX_VERSION_CODE >= HIGH_KERNEL_VERSION2)
                                                                  int link_id,
 #endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+								 u8 key_index, enum nl80211_key_type type, const u8 *mac_addr,
+#else
 								 u8 key_index, bool pairwise, const u8 *mac_addr,
+#endif
 								 void *cookie,
 								 void (*callback)(void *cookie, struct key_params*))
 {
@@ -2445,7 +2456,11 @@ static int rwnx_cfg80211_del_key(struct wiphy *wiphy,
 #if (LINUX_VERSION_CODE >= HIGH_KERNEL_VERSION2)
                                                                  int link_id,
 #endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
+								 u8 key_index, enum nl80211_key_type type, const u8 *mac_addr)
+#else
 								 u8 key_index, bool pairwise, const u8 *mac_addr)
+#endif
 {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
 	struct net_device *netdev = wdev->netdev;
